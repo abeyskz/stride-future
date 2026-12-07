@@ -41,7 +41,7 @@ OVERFIT_THRESHOLD = 0.15 # train_w3とtest_w3の差がこれ以上開いたら�
 
 # 使用する特徴量
 FEATURE_COLS = [
-    '馬齢', '斤量', '馬番', '馬体重', '体重増減', '人気',
+    '馬齢', '斤量', '馬番', '馬体重', '体重増減',
     '通算走数', '通算勝率', '通算連対率', '通算3着内率', '平均着順',
     '同距離走数', '同距離勝率', '同距離平均着順',
     '同競馬場走数', '同競馬場勝率', '同競馬場平均着順',
@@ -218,7 +218,18 @@ def main():
 
     # データ読み込み
     print("データ読み込み中...")
-    df = pd.read_csv('data/poc/features_turf1200.csv')
+    import os
+    csv_path = 'data/poc/features_turf1200.csv'
+    if not os.path.exists(csv_path):
+        # もしパスが見つからない場合、親ディレクトリなどを探す（実行場所による差異を吸収）
+        alternative_path = '../../data/poc/features_turf1200.csv'
+        if os.path.exists(alternative_path):
+            csv_path = alternative_path
+        else:
+            print(f"エラー: {csv_path} が見つかりません。現在のディレクトリ: {os.getcwd()}")
+            # ディレクトリ構成を確認するためのデバッグ出力を追加しても良い
+    
+    df = pd.read_csv(csv_path)
     print(f"  全データ: {len(df)}行, レース数: {df['レースID'].nunique()}")
 
     # 欠損値を0埋め
